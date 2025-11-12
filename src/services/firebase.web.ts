@@ -1,0 +1,93 @@
+import { initializeApp, getApps, FirebaseApp } from "firebase/app";
+import {
+  getAnalytics,
+  isSupported as isAnalyticsSupported,
+  Analytics,
+} from "firebase/analytics";
+import {
+  initializeAuth,
+  getAuth,
+  EmailAuthProvider,
+  GithubAuthProvider,
+  GoogleAuthProvider,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  User,
+  browserLocalPersistence,
+} from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
+import { getStorage } from "firebase/storage";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDKpYW0iKy19o-JhmZnE9TOlMaCIxuHXy8",
+  authDomain: "community-app-b0f7d.firebaseapp.com",
+  projectId: "community-app-b0f7d",
+  storageBucket: "community-app-b0f7d.appspot.com",
+  messagingSenderId: "721239405185",
+  appId: "1:721239405185:web:ba5e4ff765053c91181380",
+  measurementId: "G-7E6MF9JENL",
+};
+
+let analyticsInstance: Analytics | null = null;
+
+function initializeFirebaseApp(): FirebaseApp {
+  if (!getApps().length) {
+    try {
+      const app = initializeApp(firebaseConfig);
+
+      isAnalyticsSupported()
+        .then((supported) => {
+          if (supported) {
+            analyticsInstance = getAnalytics(app);
+          }
+        })
+        .catch(() => {
+          analyticsInstance = null;
+        });
+
+      // Auth는 이미 초기화되었을 수 있으므로 확인 후 초기화
+      try {
+        initializeAuth(app, {
+          persistence: browserLocalPersistence,
+        });
+      } catch (authError: any) {
+        // Auth가 이미 초기화된 경우 무시
+        if (authError?.code !== "auth/already-initialized") {
+          console.warn("Firebase Auth 초기화 경고:", authError);
+        }
+      }
+
+      return app;
+    } catch (error) {
+      console.error("Firebase 초기화 실패:", error);
+      throw error;
+    }
+  }
+  return getApps()[0];
+}
+
+const app = initializeFirebaseApp();
+
+const auth = getAuth(app);
+const firestore = getFirestore(app);
+const storage = getStorage(app);
+
+export {
+  app,
+  auth,
+  firestore,
+  storage,
+  analyticsInstance as analytics,
+  EmailAuthProvider,
+  GithubAuthProvider,
+  GoogleAuthProvider,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  User,
+};
+
+

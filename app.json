@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "community-app",
+    "slug": "community-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "communityapp",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.communityapp"
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static"
+          },
+          "android": {
+            "androidGradlePluginVersion": "8.2.2",
+            "compileSdkVersion": 34,
+            "targetSdkVersion": 34
+          }
+        }
+      ],
+      "expo-image-picker",
+      "expo-font"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "community-app-mvp"
+      }
+    }
+  }
+}
